@@ -25,7 +25,18 @@ const $=id=>document.getElementById(id);const money=new Intl.NumberFormat('en-GB
 
         update();
     });
-}$('slider').addEventListener('input',()=>{$('share').value=$('slider').value;update()});$('reset').addEventListener('click',()=>{for(const [id,v] of Object.entries({price:'357,000',share:10,rate:2.75,service:37.60}))$(id).value=v;update()});function bump(delta){const s=Math.min(100,n('share'));const next=delta>0?(Math.floor(s/5)+1)*5:(Math.ceil(s/5)-1)*5;$('share').value=Math.min(100,Math.max(0,next));update()}$('up').addEventListener('click',()=>bump(5));$('down').addEventListener('click',()=>bump(-5));$('share').addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();bump(e.key==='ArrowUp'?5:-5)}});function bumpRate(delta){$('rate').value=(Math.max(0,Math.round(n('rate')*100)+delta)/100).toFixed(2);update()}$('rateUp').addEventListener('click',()=>bumpRate(1));$('rateDown').addEventListener('click',()=>bumpRate(-1));$('rate').addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();bumpRate(e.key==='ArrowUp'?1:-1)}});update();
+}$('slider').addEventListener('input',()=>{$('share').value=$('slider').value;update()});$('reset').addEventListener('click', () => {
+    for (const [id, v] of Object.entries({
+        price: '357,000',
+        share: '10',
+        rate: '2.75',
+        service: '37.60'
+    })) {
+        $(id).value = v;
+    }
+
+    update();
+});function bump(delta){const s=Math.min(100,n('share'));const next=delta>0?(Math.floor(s/5)+1)*5:(Math.ceil(s/5)-1)*5;$('share').value=Math.min(100,Math.max(0,next));update()}$('up').addEventListener('click',()=>bump(5));$('down').addEventListener('click',()=>bump(-5));$('share').addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();bump(e.key==='ArrowUp'?5:-5)}});function bumpRate(delta){$('rate').value=(Math.max(0,Math.round(n('rate')*100)+delta)/100).toFixed(2);update()}$('rateUp').addEventListener('click',()=>bumpRate(1));$('rateDown').addEventListener('click',()=>bumpRate(-1));$('rate').addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();bumpRate(e.key==='ArrowUp'?1:-1)}});update();
 function bumpService(delta){$('service').value=(Math.max(0,Math.round(n('service')*100)+delta)/100).toFixed(2);update()}$('serviceUp').addEventListener('click',()=>bumpService(1));$('serviceDown').addEventListener('click',()=>bumpService(-1));$('service').addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();bumpService(e.key==='ArrowUp'?1:-1)}});
 function formatPrice(raw){const clean=raw.replace(/[^\d.]/g,'');const parts=clean.split('.');const whole=parts.shift().replace(/^0+(?=\d)/,'');return whole.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(parts.length?'.'+parts.join('').slice(0,2):'');}
 $('price').addEventListener('input',()=>{const el=$('price'),pos=el.selectionStart??el.value.length;const count=el.value.slice(0,pos).replace(/[^\d.]/g,'').length;el.value=formatPrice(el.value);let i=0,k=0;while(i<el.value.length&&k<count){if(el.value[i]!==',')k++;i++;}el.setSelectionRange(i,i);update();});
