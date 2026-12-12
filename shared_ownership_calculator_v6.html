@@ -1,18 +1,779 @@
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shared Ownership Calculator</title><style>
-*{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#192b3b;font:16px system-ui,sans-serif}main{max-width:900px;margin:40px auto;padding:20px}h1{font-size:clamp(25px,4vw,38px);margin:0 0 8px;letter-spacing:-1px}p{color:#526577;line-height:1.5}header{margin-bottom:25px}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:white;border:1px solid #dce4eb;border-radius:18px;padding:24px;box-shadow:0 5px 18px #19334a09}h2{font-size:19px;margin:0 0 20px}label{display:block;font-weight:600;font-size:14px;margin:18px 0 7px}.field{display:flex;align-items:center;border:1px solid #b9c8d4;border-radius:9px;overflow:hidden}.field:focus-within{outline:2px solid #168477;outline-offset:2px}.field span{padding:12px;color:#597081;background:#f5f8fa}input[type=number],#price{width:100%;min-width:0;border:0;padding:12px;font:inherit;color:inherit;background:white;outline:none}input[type=range]{width:100%;accent-color:#11786b;margin:14px 0 0}.ticks{display:flex;justify-content:space-between;color:#657888;font-size:12px}.cash{background:#eaf5f1;border-radius:12px;padding:18px;margin-top:20px}.caption{font-size:13px;color:#526577}.big{font-size:30px;font-weight:750;letter-spacing:-.8px;margin-top:5px;font-variant-numeric:tabular-nums}.bar{display:flex;height:18px;background:#dbe4eb;overflow:hidden;border-radius:6px;margin:20px 0 10px}.bar div{background:#11786b;transition:width .15s}.legend{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:#526577}.line{display:flex;justify-content:space-between;gap:15px;padding:16px 0;border-bottom:1px solid #e5ebf0}.line strong{white-space:nowrap;font-variant-numeric:tabular-nums}.total{background:#183b4b;color:white;border-radius:12px;padding:22px;margin-top:22px}.total .caption{color:#d6e6ee}.total .big{font-size:36px}button{border:1px solid #b9c8d4;background:white;color:#193b4b;border-radius:8px;padding:10px 16px;font:inherit;cursor:pointer;margin-top:20px}button:hover{background:#edf5f5}footer{font-size:13px;color:#526577;margin-top:20px;line-height:1.6}@media(max-width:650px){main{margin:10px auto;padding:16px}.layout{grid-template-columns:1fr}.panel{padding:20px}}@media print{body{background:white}main{margin:0}button,input[type=range],.ticks{display:none}.panel{box-shadow:none}}
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Shared Ownership Calculator</title>
+  <style>
+    * { box-sizing: border-box; }
 
-body{background:#f2eff5;color:#34223e;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:920px;margin:42px auto;padding:20px}header{text-align:center;margin-bottom:34px}h1{color:#35213e;letter-spacing:-.7px;font-weight:750}header p{color:#62596a;margin:8px 0}.layout{background:white;border-radius:20px;padding:26px;gap:26px;box-shadow:0 12px 40px #34223e12;align-items:stretch}.panel{border:0;box-shadow:none;padding:14px;border-radius:14px}.panel+ .panel{background:#e9e1ee;padding:24px}h2{font-size:24px;color:#35213e;margin-bottom:20px}label{color:#514459}.field{border:1px solid #b48aa9;border-radius:9px;min-height:48px}.field span{background:#f8f4fa;color:#765287}.field:focus-within{outline:2px solid #84539a}input[type=range]{accent-color:#78488d;cursor:pointer}.ticks,.caption,.legend,footer{color:#66596f}.cash{background:#eee6f2;color:#43254f}.bar{background:#e8e0ec}.bar div{background:#78488d}.line{border-bottom:1px solid #d8ccdf;font-size:14px;padding:13px 0}.total{background:#704382;box-shadow:0 5px 14px #70438222}.total .caption{color:#f3eaf7}.total .big{font-size:38px}button{background:#78488d;color:white;border:0;font-weight:600;transition:background .15s}button:hover{background:#613773}#reset,.panel+ .panel>button{width:100%}.steppers{display:flex;flex-direction:column;align-self:stretch;border-left:1px solid #d9c6df;background:#f5eef8}.steppers button{margin:0;padding:0;width:39px;flex:1;border-radius:0;color:#704382;background:transparent;font-size:20px;line-height:20px}.steppers button:hover{background:#e5d6ec}.steppers button+button{border-top:1px solid #d9c6df}#share{appearance:textfield;-moz-appearance:textfield}#share::-webkit-inner-spin-button,#share::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.resultcard{background:white;border-radius:12px;padding:18px;margin:14px 0;box-shadow:0 2px 5px #34223e08}.resultcard .line{border:0;padding:0;display:block}.resultcard .line span{display:block;font-size:17px;font-weight:650}.resultcard .line strong{display:block;font-size:28px;margin-top:6px;color:#42274c}.resultcard small{display:block;color:#66596f;margin-top:4px}.total{margin-top:14px} @media(max-width:650px){main{margin:12px auto;padding:14px}.layout{padding:14px;gap:14px}.panel{padding:12px}.panel+ .panel{padding:18px}header{margin-bottom:22px}} @media print{.layout{box-shadow:none}.steppers{display:none}}
+    body {
+      margin: 0;
+      background: #f2eff5;
+      color: #34223e;
+      font: 16px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
 
-.steppers button{display:flex;align-items:center;justify-content:center;min-height:25px;line-height:1}.steppers #up svg{transform:rotate(180deg)}.steppers svg{display:block;flex:none}.resultcard{padding:22px 20px;margin:14px 0}.resultcard .line span{font-size:19px;line-height:1.3;font-weight:700}.resultcard .line strong{font-size:clamp(30px,4.3vw,42px);font-weight:780;letter-spacing:-1.2px;line-height:1.15;white-space:normal;overflow-wrap:anywhere;margin:8px 0}.resultcard small{font-size:13px;line-height:1.45}.secondary-result .line{display:block;padding:10px 2px 14px}.secondary-result .line span{display:block;font-size:14px;font-weight:600}.secondary-result .line strong{display:block;font-size:24px;line-height:1.25;margin-top:5px;letter-spacing:-.5px;white-space:normal;overflow-wrap:anywhere;color:#42274c}.total{padding:24px 20px}.total .caption:first-child{font-size:19px;font-weight:700}.total .big{font-size:clamp(38px,5vw,48px);overflow-wrap:anywhere;line-height:1.15;margin:8px 0}.panel:first-child{align-self:start}.steppers button:focus-visible{outline:2px solid #704382;outline-offset:-3px}
+    main {
+      max-width: 1060px;
+      margin: 42px auto;
+      padding: 20px;
+    }
 
-/* V4: balanced, equally prominent panels and matching controls */
-main{max-width:1060px}.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;gap:26px}.panel:first-child{align-self:stretch;display:flex;flex-direction:column;padding:24px;min-width:0}.panel+.panel{min-width:0}.panel:first-child h2{font-size:26px;margin-bottom:12px}.panel:first-child label{font-size:18px;font-weight:650;margin:25px 0 10px}.panel:first-child .field{min-height:66px}.panel:first-child input[type=number],.panel:first-child #price{font-size:24px;font-weight:650;padding:17px 14px}.panel:first-child .field>span{font-size:19px;align-self:stretch;display:flex;align-items:center;padding:12px 15px}.steppers button{width:52px;min-height:32px;flex:1}.steppers svg{width:21px;height:21px}.steppers #rateUp svg{transform:rotate(180deg)}#rate{appearance:textfield;-moz-appearance:textfield}#rate::-webkit-inner-spin-button,#rate::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}.panel:first-child input[type=range]{margin:22px 0 10px;height:24px}.ticks,.legend{font-size:15px}.panel:first-child .cash{padding:24px 20px;margin-top:26px}.cash .caption{font-size:16px;line-height:1.45}.cash .big{font-size:clamp(32px,4.3vw,42px);overflow-wrap:anywhere;line-height:1.15;margin:9px 0}.bar{height:24px;margin-top:24px}.panel:first-child #reset{font-size:18px;padding:18px;margin-top:auto}.reset-wrap{padding-top:30px;margin-top:auto}.reset-wrap #reset{width:100%}.panel:first-child .hint{font-size:13px;color:#66596f;margin:10px 0 0;line-height:1.45}
-@media(max-width:700px){.layout{grid-template-columns:minmax(0,1fr);padding:14px;gap:18px}.panel:first-child,.panel+.panel{padding:18px}.panel:first-child label{font-size:16px;margin-top:20px}.panel:first-child input[type=number],.panel:first-child #price{font-size:21px}.panel:first-child .field{min-height:60px}.steppers button{width:46px;min-height:29px}.reset-wrap{margin-top:0}.ticks,.legend{font-size:13px}}
-.steppers #serviceUp svg{transform:rotate(180deg)}#service{appearance:textfield;-moz-appearance:textfield}#service::-webkit-inner-spin-button,#service::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-</style></head><body><main><header><h1>Shared Ownership Calculator</h1><p>Calculate your cash share purchase and monthly housing costs instantly.</p></header><div class="layout"><section class="panel"><h2>Property &amp; ownership</h2><label for="price">Full property price</label><div class="field"><span>£</span><input id="price" type="text" inputmode="decimal" autocomplete="off" value="357,000"></div><label for="share">Ownership share</label><div class="field"><input id="share" type="number" min="0" max="100" step="1" value="10"><span>%</span><div class="steppers"><button type="button" id="up" aria-label="Increase to next multiple of 5 percent"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="down" aria-label="Decrease to previous multiple of 5 percent"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><input id="slider" type="range" min="0" max="100" step="1" value="10" aria-label="Ownership share slider"><div class="ticks"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div><div class="cash"><div class="caption">Deposit / full cash share purchase</div><div class="big" id="deposit">£35,700</div><div class="caption">No mortgage assumed</div></div><div class="bar"><div id="ownedBar" style="width:10%"></div></div><div class="legend"><span id="ownedLabel">You: 10%</span><span id="unownedLabel">Landlord: 90%</span></div><label for="rate">Annual rental rate</label><div class="field"><input id="rate" type="number" min="0" step="0.01" value="2.75"><span>%</span><div class="steppers"><button type="button" id="rateUp" aria-label="Increase annual rental rate by 0.01 percentage points"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="rateDown" aria-label="Decrease annual rental rate by 0.01 percentage points"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><label for="service">Monthly service charge &amp; other charges</label><div class="field"><span>£</span><input id="service" type="number" min="0" step="0.01" value="37.60"><div class="steppers"><button type="button" id="serviceUp" aria-label="Increase monthly service charge by one penny"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="serviceDown" aria-label="Decrease monthly service charge by one penny"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><div class="reset-wrap"><button id="reset" type="button">Reset calculator</button></div></section><section class="panel" aria-live="polite"><h2>Your payment breakdown</h2><div class="secondary-result"><div class="line"><span>Full property value</span><strong id="full">£357,000</strong></div></div><div class="resultcard"><div class="line"><span>Share value</span><strong id="equity">£35,700</strong></div><small>Full cash purchase of your selected share</small></div><div class="secondary-result"><div class="line"><span>LiveWest remaining share</span><strong id="remaining">£321,300</strong></div></div><div class="secondary-result"><div class="line"><span>Annual rent</span><strong id="annual">£8,835.75</strong></div></div><div class="resultcard"><div class="line"><span>Monthly rent</span><strong id="rent">£736.31</strong></div><small>Calculated on the landlord’s remaining share</small></div><div class="resultcard"><div class="line"><span>Monthly service charge</span><strong id="fees">£37.60</strong></div><small>Service charge and other monthly charges</small></div><div class="total"><div class="caption">Total monthly payment</div><div class="big" id="total">£773.91</div><div class="caption">Rent + service charges</div></div><div class="secondary-result"><div class="line"><span>Total annual payments</span><strong id="yearly">£9,286.95</strong></div></div></section></div><footer>Monthly rent = full property price × unowned share × annual rental rate ÷ 12. The cash purchase is the entire selected share, not a mortgage deposit. Excludes legal fees, taxes, utilities and future rent increases. Service charges are retained at 100% ownership unless you change them. Actual eligible shares and charges depend on your lease.</footer></main><script>
-const $=id=>document.getElementById(id);const money=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',minimumFractionDigits:2,maximumFractionDigits:2});const n=id=>Math.max(0,Number($(id).value.replace(/,/g,''))||0);function update(){const p=n('price'),s=Math.min(100,n('share')),r=n('rate'),f=n('service'),d=p*s/100,u=p-d,a=u*r/100,m=a/12,t=m+f;const vals={deposit:d,full:p,equity:d,remaining:u,annual:a,rent:m,fees:f,total:t,yearly:a+12*f};for(const [id,v] of Object.entries(vals))$(id).textContent=money.format(v).replace(/\.00$/,'');$('slider').value=s;$('ownedBar').style.width=s+'%';$('ownedLabel').textContent='You: '+Number(s.toFixed(2))+'%';$('unownedLabel').textContent='Landlord: '+Number((100-s).toFixed(2))+'%'}for(const id of ['share','rate','service']){$(id).addEventListener('input',update);$(id).addEventListener('change',()=>{$(id).value=id==='share'?Math.min(100,n(id)):id==='service'?n(id).toFixed(2):n(id);update()})}$('slider').addEventListener('input',()=>{$('share').value=$('slider').value;update()});$('reset').addEventListener('click',()=>{for(const [id,v] of Object.entries({price:'357,000',share:10,rate:2.75,service:'37.60'}))$(id).value=v;update()});function bump(delta){const s=Math.min(100,n('share'));const next=delta>0?(Math.floor(s/5)+1)*5:(Math.ceil(s/5)-1)*5;$('share').value=Math.min(100,Math.max(0,next));update()}$('up').addEventListener('click',()=>bump(5));$('down').addEventListener('click',()=>bump(-5));$('share').addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();bump(e.key==='ArrowUp'?5:-5)}});function bumpRate(delta){$('rate').value=(Math.max(0,Math.round(n('rate')*100)+delta)/100).toFixed(2);update()}$('rateUp').addEventListener('click',()=>bumpRate(1));$('rateDown').addEventListener('click',()=>bumpRate(-1));$('rate').addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();bumpRate(e.key==='ArrowUp'?1:-1)}});update();
-function bumpService(delta){$('service').value=(Math.max(0,Math.round(n('service')*100)+delta)/100).toFixed(2);update()}$('serviceUp').addEventListener('click',()=>bumpService(1));$('serviceDown').addEventListener('click',()=>bumpService(-1));$('service').addEventListener('keydown',e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();bumpService(e.key==='ArrowUp'?1:-1)}});
-function formatPrice(raw){const clean=raw.replace(/[^\d.]/g,'');const parts=clean.split('.');const whole=parts.shift().replace(/^0+(?=\d)/,'');return whole.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(parts.length?'.'+parts.join('').slice(0,2):'');}
-$('price').addEventListener('input',()=>{const el=$('price'),pos=el.selectionStart??el.value.length;const count=el.value.slice(0,pos).replace(/[^\d.]/g,'').length;el.value=formatPrice(el.value);let i=0,k=0;while(i<el.value.length&&k<count){if(el.value[i]!==',')k++;i++;}el.setSelectionRange(i,i);update();});
-$('price').addEventListener('blur',()=>{const v=n('price');$('price').value=v.toLocaleString('en-GB',{maximumFractionDigits:2});update();});
-</script></body></html>
+    header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 750;
+      letter-spacing: -0.7px;
+      color: #35213e;
+    }
+
+    header p {
+      margin: 8px 0 0;
+      color: #62596a;
+      line-height: 1.5;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 26px;
+      align-items: stretch;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 12px 40px rgba(52, 34, 62, 0.07);
+    }
+
+    .panel {
+      border-radius: 16px;
+      min-width: 0;
+    }
+
+    .left-panel {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .right-panel {
+      padding: 24px;
+      background: #e9e1ee;
+    }
+
+    h2 {
+      margin: 0 0 20px;
+      font-size: 24px;
+      color: #35213e;
+    }
+
+    label {
+      display: block;
+      font-size: 18px;
+      font-weight: 650;
+      color: #514459;
+      margin: 25px 0 10px;
+    }
+
+    .field {
+      display: flex;
+      align-items: stretch;
+      min-height: 66px;
+      border: 1px solid #b48aa9;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .field:focus-within {
+      outline: 2px solid #84539a;
+      outline-offset: 2px;
+    }
+
+    .field > span {
+      display: flex;
+      align-items: center;
+      padding: 12px 15px;
+      font-size: 19px;
+      color: #765287;
+      background: #f8f4fa;
+      flex: 0 0 auto;
+    }
+
+    input[type="number"],
+    input[type="text"] {
+      width: 100%;
+      min-width: 0;
+      border: 0;
+      outline: none;
+      background: #fff;
+      color: #34223e;
+      padding: 17px 14px;
+      font-size: 24px;
+      font-weight: 650;
+      font-family: inherit;
+    }
+
+    #share,
+    #rate,
+    #service {
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+
+    #share::-webkit-inner-spin-button,
+    #share::-webkit-outer-spin-button,
+    #rate::-webkit-inner-spin-button,
+    #rate::-webkit-outer-spin-button,
+    #service::-webkit-inner-spin-button,
+    #service::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .steppers {
+      display: flex;
+      flex-direction: column;
+      align-self: stretch;
+      border-left: 1px solid #d9c6df;
+      background: #f5eef8;
+      flex: 0 0 52px;
+    }
+
+    .steppers button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      min-height: 32px;
+      flex: 1;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: #704382;
+      cursor: pointer;
+      transition: background .15s ease;
+    }
+
+    .steppers button:hover {
+      background: #e5d6ec;
+    }
+
+    .steppers button + button {
+      border-top: 1px solid #d9c6df;
+    }
+
+    .steppers button:focus-visible {
+      outline: 2px solid #704382;
+      outline-offset: -3px;
+    }
+
+    .steppers svg {
+      width: 21px;
+      height: 21px;
+      display: block;
+      flex: none;
+    }
+
+    #up svg,
+    #rateUp svg,
+    #serviceUp svg {
+      transform: rotate(180deg);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      margin: 22px 0 10px;
+      height: 24px;
+      accent-color: #78488d;
+      cursor: pointer;
+    }
+
+    .ticks,
+    .legend,
+    .caption,
+    footer {
+      color: #66596f;
+    }
+
+    .ticks,
+    .legend {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 15px;
+    }
+
+    .cash {
+      margin-top: 26px;
+      padding: 24px 20px;
+      border-radius: 12px;
+      background: #eee6f2;
+      color: #43254f;
+    }
+
+    .cash .caption {
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .big {
+      margin: 9px 0;
+      font-size: clamp(32px, 4.3vw, 42px);
+      font-weight: 780;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+    }
+
+    .bar {
+      display: flex;
+      height: 24px;
+      margin: 24px 0 10px;
+      background: #e8e0ec;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .bar div {
+      background: #78488d;
+      transition: width .15s ease;
+    }
+
+    .reset-wrap {
+      padding-top: 30px;
+      margin-top: auto;
+    }
+
+    #reset {
+      width: 100%;
+      border: 0;
+      border-radius: 10px;
+      background: #78488d;
+      color: #fff;
+      font: inherit;
+      font-size: 18px;
+      font-weight: 600;
+      padding: 18px;
+      cursor: pointer;
+      transition: background .15s ease;
+    }
+
+    #reset:hover {
+      background: #613773;
+    }
+
+    .results-stack {
+      display: grid;
+      gap: 14px;
+    }
+
+    .resultcard,
+    .summarycard {
+      background: #fff;
+      border-radius: 12px;
+      padding: 22px 20px;
+      box-shadow: 0 2px 5px rgba(52, 34, 62, 0.05);
+    }
+
+    .resultcard .line,
+    .summarycard .line {
+      display: block;
+      padding: 0;
+      border: 0;
+    }
+
+    .resultcard .line span,
+    .summarycard .line span {
+      display: block;
+      font-size: 19px;
+      line-height: 1.3;
+      font-weight: 700;
+      color: #35213e;
+    }
+
+    .resultcard .line strong,
+    .summarycard .line strong {
+      display: block;
+      margin: 8px 0 0;
+      font-weight: 780;
+      line-height: 1.15;
+      color: #42274c;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .resultcard .line strong {
+      font-size: clamp(30px, 4.3vw, 42px);
+      letter-spacing: -1.2px;
+    }
+
+    .summarycard .line strong {
+      font-size: clamp(24px, 3.4vw, 32px);
+      letter-spacing: -0.8px;
+    }
+
+    .resultcard small,
+    .summarycard small {
+      display: block;
+      margin-top: 6px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #66596f;
+    }
+
+    .total {
+      background: #704382;
+      color: #fff;
+      border-radius: 12px;
+      padding: 24px 20px;
+      box-shadow: 0 5px 14px rgba(112, 67, 130, 0.13);
+    }
+
+    .total .caption:first-child {
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .total .caption {
+      color: #f3eaf7;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .total .big {
+      margin: 8px 0;
+      font-size: clamp(38px, 5vw, 48px);
+      color: #fff;
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 700px) {
+      main {
+        margin: 12px auto;
+        padding: 14px;
+      }
+
+      .layout {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 14px;
+        gap: 18px;
+      }
+
+      .left-panel,
+      .right-panel {
+        padding: 18px;
+      }
+
+      label {
+        font-size: 16px;
+        margin-top: 20px;
+      }
+
+      input[type="number"],
+      input[type="text"] {
+        font-size: 21px;
+      }
+
+      .field {
+        min-height: 60px;
+      }
+
+      .steppers {
+        flex-basis: 46px;
+      }
+
+      .steppers button {
+        width: 46px;
+        min-height: 29px;
+      }
+
+      .ticks,
+      .legend {
+        font-size: 13px;
+      }
+
+      .reset-wrap {
+        margin-top: 0;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      main {
+        margin: 0;
+        max-width: none;
+      }
+
+      .layout {
+        box-shadow: none;
+      }
+
+      .steppers,
+      input[type="range"] {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Shared Ownership Calculator</h1>
+      <p>Calculate your cash share purchase and monthly housing costs instantly.</p>
+    </header>
+
+    <div class="layout">
+      <section class="panel left-panel">
+        <h2>Property &amp; ownership</h2>
+
+        <label for="price">Full property price</label>
+        <div class="field">
+          <span>£</span>
+          <input id="price" type="text" inputmode="decimal" autocomplete="off" value="357,000">
+        </div>
+
+        <label for="share">Ownership share</label>
+        <div class="field">
+          <input id="share" type="number" min="0" max="100" step="1" value="10">
+          <span>%</span>
+          <div class="steppers">
+            <button type="button" id="up" aria-label="Increase to next multiple of 5 percent">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" id="down" aria-label="Decrease to previous multiple of 5 percent">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <input id="slider" type="range" min="0" max="100" step="1" value="10" aria-label="Ownership share slider">
+        <div class="ticks">
+          <span>0%</span>
+          <span>25%</span>
+          <span>50%</span>
+          <span>75%</span>
+          <span>100%</span>
+        </div>
+
+        <div class="cash">
+          <div class="caption">Deposit / full cash share purchase</div>
+          <div class="big" id="deposit">£35,700</div>
+          <div class="caption">No mortgage assumed</div>
+        </div>
+
+        <div class="bar">
+          <div id="ownedBar" style="width:10%"></div>
+        </div>
+        <div class="legend">
+          <span id="ownedLabel">You: 10%</span>
+          <span id="unownedLabel">Landlord: 90%</span>
+        </div>
+
+        <label for="rate">Annual rental rate</label>
+        <div class="field">
+          <input id="rate" type="number" min="0" step="0.01" value="2.75">
+          <span>%</span>
+          <div class="steppers">
+            <button type="button" id="rateUp" aria-label="Increase annual rental rate by 0.01 percentage points">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" id="rateDown" aria-label="Decrease annual rental rate by 0.01 percentage points">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <label for="service">Monthly service charge &amp; other charges</label>
+        <div class="field">
+          <span>£</span>
+          <input id="service" type="number" min="0" step="0.01" value="37.60">
+          <div class="steppers">
+            <button type="button" id="serviceUp" aria-label="Increase monthly service charge by one penny">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button type="button" id="serviceDown" aria-label="Decrease monthly service charge by one penny">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="reset-wrap">
+          <button id="reset" type="button">Reset calculator</button>
+        </div>
+      </section>
+
+      <section class="panel right-panel" aria-live="polite">
+        <h2>Your payment breakdown</h2>
+
+        <div class="results-stack">
+          <div class="summarycard">
+            <div class="line">
+              <span>Full property value</span>
+              <strong id="full">£357,000</strong>
+            </div>
+          </div>
+
+          <div class="resultcard">
+            <div class="line">
+              <span>Share value</span>
+              <strong id="equity">£35,700</strong>
+            </div>
+            <small>Full cash purchase of your selected share</small>
+          </div>
+
+          <div class="summarycard">
+            <div class="line">
+              <span>LiveWest remaining share</span>
+              <strong id="remaining">£321,300</strong>
+            </div>
+          </div>
+
+          <div class="summarycard">
+            <div class="line">
+              <span>Annual rent</span>
+              <strong id="annual">£8,835.75</strong>
+            </div>
+          </div>
+
+          <div class="resultcard">
+            <div class="line">
+              <span>Monthly rent</span>
+              <strong id="rent">£736.31</strong>
+            </div>
+            <small>Calculated on the landlord’s remaining share</small>
+          </div>
+
+          <div class="resultcard">
+            <div class="line">
+              <span>Monthly service charge</span>
+              <strong id="fees">£37.60</strong>
+            </div>
+            <small>Service charge and other monthly charges</small>
+          </div>
+
+          <div class="total">
+            <div class="caption">Total monthly payment</div>
+            <div class="big" id="total">£773.91</div>
+            <div class="caption">Rent + service charges</div>
+          </div>
+
+          <div class="summarycard">
+            <div class="line">
+              <span>Total annual payments</span>
+              <strong id="yearly">£9,286.95</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      Monthly rent = full property price × unowned share × annual rental rate ÷ 12.
+      The cash purchase is the entire selected share, not a mortgage deposit.
+      Excludes legal fees, taxes, utilities and future rent increases.
+      Service charges are retained at 100% ownership unless you change them.
+      Actual eligible shares and charges depend on your lease.
+    </footer>
+  </main>
+
+  <script>
+    const $ = id => document.getElementById(id);
+
+    const money = new Intl.NumberFormat('en-GB', {
+      style: 'currency',
+      currency: 'GBP',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
+
+    const n = id => Math.max(0, Number($(id).value.replace(/,/g, '')) || 0);
+
+    function formatMoneySmart(value) {
+      return money.format(value).replace(/\.00$/, '');
+    }
+
+    function update() {
+      const p = n('price');
+      const s = Math.min(100, n('share'));
+      const r = n('rate');
+      const f = n('service');
+
+      const d = p * s / 100;
+      const u = p - d;
+      const a = u * r / 100;
+      const m = a / 12;
+      const t = m + f;
+
+      const vals = {
+        deposit: d,
+        full: p,
+        equity: d,
+        remaining: u,
+        annual: a,
+        rent: m,
+        fees: f,
+        total: t,
+        yearly: a + 12 * f
+      };
+
+      for (const [id, v] of Object.entries(vals)) {
+        $(id).textContent = formatMoneySmart(v);
+      }
+
+      $('slider').value = s;
+      $('ownedBar').style.width = s + '%';
+      $('ownedLabel').textContent = 'You: ' + Number(s.toFixed(2)) + '%';
+      $('unownedLabel').textContent = 'Landlord: ' + Number((100 - s).toFixed(2)) + '%';
+    }
+
+    for (const id of ['share', 'rate', 'service']) {
+      $(id).addEventListener('input', update);
+
+      $(id).addEventListener('change', () => {
+        if (id === 'share') {
+          $(id).value = Math.min(100, n(id));
+        } else if (id === 'service') {
+          $(id).value = n(id).toFixed(2);
+        } else {
+          $(id).value = n(id);
+        }
+
+        update();
+      });
+    }
+
+    $('slider').addEventListener('input', () => {
+      $('share').value = $('slider').value;
+      update();
+    });
+
+    $('reset').addEventListener('click', () => {
+      for (const [id, v] of Object.entries({
+        price: '357,000',
+        share: '10',
+        rate: '2.75',
+        service: '37.60'
+      })) {
+        $(id).value = v;
+      }
+
+      update();
+    });
+
+    function bump(delta) {
+      const s = Math.min(100, n('share'));
+      const next = delta > 0
+        ? (Math.floor(s / 5) + 1) * 5
+        : (Math.ceil(s / 5) - 1) * 5;
+
+      $('share').value = Math.min(100, Math.max(0, next));
+      update();
+    }
+
+    $('up').addEventListener('click', () => bump(5));
+    $('down').addEventListener('click', () => bump(-5));
+
+    $('share').addEventListener('keydown', e => {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        bump(e.key === 'ArrowUp' ? 5 : -5);
+      }
+    });
+
+    function bumpRate(delta) {
+      $('rate').value = (Math.max(0, Math.round(n('rate') * 100) + delta) / 100).toFixed(2);
+      update();
+    }
+
+    $('rateUp').addEventListener('click', () => bumpRate(1));
+    $('rateDown').addEventListener('click', () => bumpRate(-1));
+
+    $('rate').addEventListener('keydown', e => {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        bumpRate(e.key === 'ArrowUp' ? 1 : -1);
+      }
+    });
+
+    function bumpService(delta) {
+      $('service').value = (Math.max(0, Math.round(n('service') * 100) + delta) / 100).toFixed(2);
+      update();
+    }
+
+    $('serviceUp').addEventListener('click', () => bumpService(1));
+    $('serviceDown').addEventListener('click', () => bumpService(-1));
+
+    $('service').addEventListener('keydown', e => {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        bumpService(e.key === 'ArrowUp' ? 1 : -1);
+      }
+    });
+
+    function formatPrice(raw) {
+      const clean = raw.replace(/[^\d.]/g, '');
+      const parts = clean.split('.');
+      const whole = parts.shift().replace(/^0+(?=\d)/, '');
+      return whole.replace(/\B(?=(\d{3})+(?!\d))/g, ',') +
+        (parts.length ? '.' + parts.join('').slice(0, 2) : '');
+    }
+
+    $('price').addEventListener('input', () => {
+      const el = $('price');
+      const pos = el.selectionStart ?? el.value.length;
+      const count = el.value.slice(0, pos).replace(/[^\d.]/g, '').length;
+
+      el.value = formatPrice(el.value);
+
+      let i = 0;
+      let k = 0;
+      while (i < el.value.length && k < count) {
+        if (el.value[i] !== ',') k++;
+        i++;
+      }
+
+      el.setSelectionRange(i, i);
+      update();
+    });
+
+    $('price').addEventListener('blur', () => {
+      const v = n('price');
+      $('price').value = v.toLocaleString('en-GB', { maximumFractionDigits: 2 });
+      update();
+    });
+
+    update();
+  </script>
+</body>
+</html>
